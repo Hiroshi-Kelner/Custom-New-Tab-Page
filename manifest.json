@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "HK's New Tab Page",
+  "version": "1.0.0",
+  "description": "A customizable new tab page with local photo and video backgrounds, live clock, weather, rotating quotes, and personal settings.",
+  "host_permissions": ["https://api.open-meteo.com/*", "https://geocoding-api.open-meteo.com/*"],
+  "icons": {
+    "128": "icon.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com"
+  },
+  "chrome_url_overrides": {
+    "newtab": "New Tab Page.html"
+  }
+}
