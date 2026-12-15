@@ -112,6 +112,7 @@
     const MEDIA_KEY = "current";
 
     let dbPromise = null;
+    const FOLDER_HANDLE_KEY = `${MEDIA_KEY}-folder-handle`;
 
     function getDB() {
       if (!dbPromise) {
@@ -168,6 +169,64 @@
         req.onsuccess = () => resolve(Number.isInteger(req.result) ? req.result : null);
         req.onerror = () => reject(req.error);
       });
+    }
+
+    async function mediaAdvanceIndex(count, mode, fallbackIndex) {
+      const db = await getDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE, "readwrite");
+        const store = tx.objectStore(STORE);
+        const req = store.get(`${MEDIA_KEY}-index`);
+        let index;
+        req.onsuccess = () => {
+          const previous = Number.isInteger(req.result) ? req.result : fallbackIndex;
+          index = mode === "random"
+            ? Math.floor(Math.random() * count)
+            : (previous + 1) % count;
+          store.put(index, `${MEDIA_KEY}-index`);
+        };
+        req.onerror = () => reject(req.error);
+        tx.oncomplete = () => resolve(index);
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+    }
+
+    async function refreshFolderMedia() {
+      try {
+        const db = await getDB();
+        const tx = db.transaction(STORE, "readonly");
+        const req = tx.objectStore(STORE).get(FOLDER_HANDLE_KEY);
+        const handle = await new Promise((resolve, reject) => {
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        if (!handle || (await handle.queryPermission({ mode: "read" })) !== "granted") return;
+        const items = [];
+        for await (const [name, entry] of handle.entries()) {
+          if (entry.kind !== "file" || !/\.(avif|bmp|gif|jpe?g|png|svg|webp|mp4|webm|ogv|ogg|mov|m4v|mkv)$/i.test(name)) continue;
+          const file = await entry.getFile();
+          const video = file.type.startsWith("video/");
+          if (file.size > (video ? MAX_VIDEO_MB : MAX_IMAGE_MB) * 1024 * 1024) continue;
+          items.push({ blob: video ? file : await processImageFile(file), name, type: video ? "video" : "image" });
+        }
+        if (items.length) await mediaPut({ items, index: -1 });
+      } catch (err) { console.warn("Could not refresh folder media:", err); }
+    }
+
+    async function chooseMediaFolder() {
+      if (!window.showDirectoryPicker) { bgFolderInput.click(); return; }
+      try {
+        const handle = await window.showDirectoryPicker({ mode: "read" });
+        const db = await getDB();
+        const tx = db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).put(handle, FOLDER_HANDLE_KEY);
+        await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); });
+        await refreshFolderMedia();
+        settings.bgMode = "local";
+        await loadLocalMediaFromDB();
+        saveSettings(); applyBackground(); updateBgPreview(); closePanel();
+      } catch (err) { if (err.name !== "AbortError") console.warn("Could not select media folder:", err); }
     }
 
     async function mediaRemove() {
@@ -406,13 +465,9 @@
       try {
         const rec = await mediaGet();
         if (rec && Array.isArray(rec.items) && rec.items.length) {
-          const storedIndex = await mediaGetIndex();
-          const previousIndex = storedIndex ?? (Number.isFinite(Number(rec.index)) ? Number(rec.index) : -1);
-          const index = settings.bgCycleMode === "random"
-            ? Math.floor(Math.random() * rec.items.length)
-            : (previousIndex + 1) % rec.items.length;
+          const previousIndex = Number.isFinite(Number(rec.index)) ? Number(rec.index) : -1;
+          const index = await mediaAdvanceIndex(rec.items.length, settings.bgCycleMode, previousIndex);
           const selected = rec.items[index];
-          mediaPutIndex(index).catch(err => console.warn("Could not save media rotation:", err));
           rec.blob = selected.blob;
           rec.name = selected.name;
           rec.type = selected.type;
@@ -659,7 +714,8 @@
         hour12: settings.clockFormat === "12", ...(settings.clockFormat === "24" ? { hourCycle: "h23" } : {})
       }).formatToParts(now);
       const part = type => timeParts.find(item => item.type === type)?.value || "";
-      let timeStr = `${part("hour")}:${part("minute")}`;
+      const hour = part("hour").padStart(2, "0");
+      let timeStr = `${hour}:${part("minute")}`;
       if (settings.showSeconds) timeStr += `:${part("second")}`;
       if (part("dayPeriod")) timeStr += ` ${part("dayPeriod")}`;
       clockEl.textContent = timeStr;
@@ -841,7 +897,7 @@
     });
 
     bgFileBtn.addEventListener("click", () => bgFileInput.click());
-    bgFolderBtn.addEventListener("click", () => bgFolderInput.click());
+    bgFolderBtn.addEventListener("click", () => chooseMediaFolder());
 
     bgFileInput.addEventListener("change", () => {
       handleMediaFiles(bgFileInput.files);

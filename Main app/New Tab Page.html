@@ -144,8 +144,9 @@
       height: 48px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       color: white;
       cursor: pointer;
       display: flex;
@@ -503,7 +504,7 @@
           <option value="random">Random</option>
         </select>
         <img id="bg-preview" alt="Background preview" />
-        <span class="hint">Cycle every wallpaper in a folder, or choose specific files to cycle on each new tab load. Choose just one file to avoid cycling.</span>
+        <span class="hint">Cycle every wallpaper in a folder, or choose specific files to cycle on each new tab load. Choose just one file to avoid cycling. If you make any changes to the folder you are using to cycle, you will have to scan the entire folder again (use Cycle Folder button) for your changes to be applied</span>
         <span class="hint" id="bg-status"></span>
       </div>
 

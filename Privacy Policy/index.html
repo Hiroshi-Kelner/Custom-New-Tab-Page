@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — HK's New Tab Page</title>
+<meta name="description" content="Privacy policy for HK's New Tab Page.">
+
+<!--
+  Google Sans is not distributed on Google Fonts.
+  If you have the font files, self-host them and uncomment the @font-face block below.
+  Otherwise the stack falls back to Product Sans / Roboto / system fonts.
+-->
+<style>
+  /*
+  @font-face {
+    font-family: 'Google Sans';
+    src: url('/fonts/GoogleSans-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Google Sans';
+    src: url('/fonts/GoogleSans-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  */
+
+  :root {
+    --bg: #1f1f1f;
+    --fg: #1f1f1f;
+    --muted: #5f6368;
+    --rule: #e8eaed;
+    --link: #1a73e8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1f1f1f;
+      --fg: #e8eaed;
+      --muted: #9aa0a6;
+      --rule: #3c4043;
+      --link: #8ab4f8;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    padding: 64px 24px 96px;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Google Sans', 'Product Sans', Roboto, -apple-system,
+                 BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 0 0 8px;
+    letter-spacing: -0.2px;
+  }
+
+  .effective {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 40px;
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 40px 0 8px;
+    letter-spacing: -0.1px;
+  }
+
+  p {
+    margin: 0 0 14px;
+  }
+
+  ul {
+    margin: 0 0 14px;
+    padding-left: 22px;
+  }
+
+  li { margin-bottom: 4px; }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 48px 0 24px;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration: none;
+  }
+
+  a:hover { text-decoration: underline; }
+
+  footer {
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>HK's New Tab Page Privacy Policy</h1>
+  <p class="effective">Effective date: December 10, 2026</p>
+
+  <p>
+    HK's New Tab Page ("the Extension") is a browser new-tab extension. This
+    Privacy Policy describes how the Extension handles information. The developer
+    does not operate any backend that receives your data from the Extension. The
+    Extension does not collect, sell, share, or transmit personally identifiable
+    information for advertising, analytics, tracking, or any purpose other than
+    the features described below.
+  </p>
+
+  <h2>Information the Extension Does Not Collect</h2>
+  <p>
+    The Extension does not collect or transmit browsing history, page content,
+    form inputs, cookies from other sites, email addresses, names, device
+    identifiers, advertising IDs, or any other personal information to the
+    developer or to any third party except as explicitly described in the Weather
+    section. There are no user accounts, no analytics, no advertising SDKs, and
+    no remote databases controlled by the developer.
+  </p>
+
+  <h2>Local Storage (Settings)</h2>
+  <p>
+    The following preferences are stored only on your device using the browser's
+    local storage (or equivalent extension storage). They never leave your
+    browser:
+  </p>
+  <ul>
+    <li>Clock and time-zone settings</li>
+    <li>Weather feature on/off state and the city or postal code you enter</li>
+    <li>Quote, overlay, and display preferences</li>
+    <li>Background selection preferences</li>
+  </ul>
+  <p>
+    These settings remain under your control. Clearing site or extension data, or
+    uninstalling the Extension, removes them.
+  </p>
+
+  <h2>Background Media</h2>
+  <p>
+    Images and videos you select for the new-tab background are stored locally in
+    IndexedDB on your device. They are not uploaded, transmitted, or accessible
+    to the developer or any third party.
+  </p>
+
+  <h2>Weather Feature (Optional)</h2>
+  <p>
+    The weather feature is optional and disabled until you enable it and provide
+    a location. When enabled, the Extension contacts the following third-party
+    services operated by Open-Meteo:
+  </p>
+  <ul>
+    <li>Open-Meteo Geocoding API</li>
+    <li>Open-Meteo Weather API</li>
+  </ul>
+  <p>
+    The city name or postal code you enter (or the resulting coordinates obtained
+    from geocoding) is sent directly from your browser to Open-Meteo solely to
+    retrieve current weather conditions for that location. As with any network
+    request, Open-Meteo also receives standard technical information such as your
+    IP address and browser user-agent necessary to deliver the response.
+  </p>
+  <p>
+    The Extension does not retain location data beyond what is needed to display
+    the weather and to remember your chosen location in local storage. Location
+    information is used only for the weather feature and is not used for any
+    other purpose, combined with other data, or sent to the developer.
+  </p>
+  <p>
+    Open-Meteo processes the requests under its own terms and privacy practices.
+    According to Open-Meteo, it may retain web-server log files (which can
+    include IP addresses and coordinates) for technical and abuse-prevention
+    purposes for up to 90 days and does not link this information to user
+    identities for advertising or profiling. You can review Open-Meteo's terms
+    and privacy information at
+    <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">https://open-meteo.com/en/terms</a>.
+  </p>
+  <p>
+    You may disable the weather feature at any time. When disabled, no requests
+    are made to Open-Meteo.
+  </p>
+
+  <h2>Data Sharing and Sale</h2>
+  <p>
+    The developer does not sell, rent, or transfer user data to third parties.
+    The only third-party data flow is the optional, user-initiated weather
+    requests described above. The Extension does not use analytics services,
+    advertising trackers, cookies set by the Extension for tracking, or remote
+    databases.
+  </p>
+
+  <h2>Data Retention and Deletion</h2>
+  <p>
+    All settings and media stored by the Extension remain on your device until
+    you clear them or uninstall the Extension. There is no server-side retention
+    of Extension data by the developer. For data processed by Open-Meteo, see
+    their retention practices linked above. For this privacy-policy webpage, see
+    the Hosting section.
+  </p>
+
+  <h2>Your Choices and Rights</h2>
+  <p>
+    You can:
+  </p>
+  <ul>
+    <li>Disable the weather feature at any time in the Extension settings</li>
+    <li>Clear locally stored settings and media by clearing browser/extension
+        data or by uninstalling the Extension</li>
+    <li>Contact the developer (see Contact) with privacy questions or requests
+        regarding this policy</li>
+  </ul>
+  <p>
+    Because the Extension does not collect personal data on developer-controlled
+    servers, there is typically no personal data held by the developer to access
+    or delete. If you believe otherwise, please contact us.
+  </p>
+
+  <h2>Children's Privacy</h2>
+  <p>
+    The Extension is not directed at children under 13 (or the equivalent minimum
+    age in your jurisdiction). We do not knowingly collect personal information
+    from children. If you believe a child has provided personal information
+    through the Extension in a way that reaches the developer, please contact us
+    so we can take appropriate action.
+  </p>
+
+  <h2>Hosting of This Privacy Policy Page</h2>
+  <p>
+    This privacy policy page is a static website hosted on Netlify. It is
+    separate from the Extension. When you visit this page, Netlify (as the
+    hosting provider) automatically processes standard technical information
+    necessary to serve the page and maintain security. This typically includes
+    your IP address, browser type and version, the pages requested, referring
+    URL, and similar server-log data. Netlify may retain access logs for a
+    limited period (commonly on the order of 30 days) for operational and
+    security purposes. Netlify may also use cookies or similar technologies for
+    essential site functionality.
+  </p>
+  <p>
+    This processing is performed by Netlify under its own privacy practices and
+    applies only to visits to this webpage. It is not connected to the
+    Extension's operation or to any data stored by the Extension. Netlify's
+    privacy policy is available at
+    <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">https://www.netlify.com/privacy/</a>.
+  </p>
+
+  <h2>Changes to This Policy</h2>
+  <p>
+    We may update this Privacy Policy from time to time to reflect changes in the
+    Extension, legal requirements, or our practices. The "Effective date" at the
+    top will be revised when changes are made. Continued use of the Extension
+    after an update constitutes acceptance of the revised policy. Material
+    changes will be reflected in an updated version of this page.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Privacy questions or requests regarding this policy:
+    <a href="mailto:hiroshiken71@gmail.com">hiroshiken71@gmail.com</a>
+  </p>
+
+  <h2>The Extention</h2>
+  <p>
+    To access the extention,
+    <a href="https://chromewebstore.google.com/detail/hks-new-tab-page/fnkahbhmjonmhjopaldmkkdpcbihcdcm?authuser=0&hl=en">go to the Chrome Web Store</a>
+  </p>
+
+  <hr>
+  <footer>
+    &copy; 2026 HK's New Tab Page
+  </footer>
+
+</main>
+</body>
+</html>

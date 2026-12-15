@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "HK's New Tab Page",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A customizable new tab page with local photo and video backgrounds, live clock, weather, rotating quotes, and personal settings.",
   "host_permissions": ["https://api.open-meteo.com/*", "https://geocoding-api.open-meteo.com/*"],
   "icons": {
