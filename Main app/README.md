@@ -35,3 +35,4 @@ A customizable Chrome/Edge extension that replaces the new-tab page with a live 
 
 The Google Sans font files are distributed under the SIL Open Font License; see `Main app/OFL.txt`.
 This app is distributed under MIT license.
+
